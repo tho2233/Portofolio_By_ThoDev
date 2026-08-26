@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Thoha — Digital Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #030712;
+            --glass-bg: rgba(17, 24, 39, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-hover: rgba(255, 255, 255, 0.15);
+            --gradient-primary: linear-gradient(135deg, #00f0ff 0%, #7000ff 50%, #ff007a 100%);
+            --gradient-text: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            --accent-cyan: #00f0ff;
+            --text-main: #f9fafb;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Ambient Lights */
+        .ambient-light {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .light-1 { top: -10%; left: -10%; background: #00f0ff; }
+        .light-2 { top: 40%; right: -10%; background: #7000ff; }
+        .light-3 { bottom: -10%; left: 20%; background: #ff007a; }
+
+        /* Modern Glass Navbar */
+        .navbar {
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Container Main */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 50px 0 60px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            padding: 4px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin-bottom: 24px;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #0b0f19;
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-sub);
+            max-width: 580px;
+            font-size: 1rem;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(112, 0, 255, 0.3);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 0, 122, 0.4);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-glass:hover {
+            background: var(--glass-hover);
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Section Layout */
+        .section-header {
+            margin: 60px 0 28px 0;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Glass Cards Layout */
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .card-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .card-desc {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        /* Education Timeline Component */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .edu-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 14px 18px;
+            position: relative;
+        }
+
+        .edu-box.active {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.03);
+        }
+
+        .edu-box .school {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .edu-box .level {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        /* Contact Action Links */
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 16px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .card-link:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* Scroll Animations (Fade Up) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 20px 0;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 80px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .glass-grid { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+            .hero-title { font-size: 2.2rem; }
+            .navbar { width: 90%; padding: 10px 20px; }
+            .nav-links { gap: 12px; font-size: 0.8rem; }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .btn { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Lights -->
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+    <div class="ambient-light light-3"></div>
+
+    <!-- Floating Glass Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">Thoha<span>.dev</span></a>
+        <ul class="nav-links">
+            <li><a href="#beranda" class="active">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#hobi">Hobi</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" id="beranda">
+
+        <!-- Hero Section -->
+        <header class="hero reveal">
+            <div class="profile-wrapper">
+                <img class="profile-img" src="https://drive.google.com/thumbnail?id=17uigTL4LlKGNiXaOmtlz1onZzcSS656A&sz=w500" alt="Muhammad Thoha" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Muhammad+Thoha&background=00F0FF&color=000&size=256';">
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span> Available for Web Projects
+            </div>
+            <h1 class="hero-title">Muhammad Thoha</h1>
+            <p class="hero-desc">Siswa MAN Barito Utara berfokus pada Frontend Web Development, Prompt AI Engineering, serta memiliki ketertarikan mendalam pada dunia otomotif.</p>
+            
+            <div class="hero-btns">
+                <a href="#kontak" class="btn btn-gradient">Hubungi Saya</a>
+                <a href="#hobi" class="btn btn-glass">Eksplorasi Hobi</a>
+            </div>
+        </header>
+
+        <!-- Section: Informasi Diri -->
+        <section id="tentang">
+            <div class="section-header reveal">
+                <h2 class="section-title">✨ Informasi Pribadi</h2>
+            </div>
+
+            <div class="glass-grid">
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">📍</div>
+                    <div class="card-tag">Tempat Lahir & Alamat</div>
+                    <div class="card-title">Barabai, Kalimantan Selatan</div>
+                    <p class="card-desc">Gg. Kini-Balu, Jln. Veteran, Muara Teweh, Kalimantan Tengah</p>
+                </div>
+
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">🎂</div>
+                    <div class="card-tag">Tanggal Lahir</div>
+                    <div class="card-title">17 Juli 2009</div>
+                    <p class="card-desc">Semangat terus berkembang dan melangkah maju.</p>
+                </div>
+
+                <div class="glass-card span-2 reveal">
+                    <div class="card-icon-box">🎓</div>
+                    <div class="card-tag">Riwayat Pendidikan</div>
+                    <div class="edu-grid">
+                        <div class="edu-box active">
+                            <div class="school">MAN Barito Utara</div>
+                            <div class="level">SMA (Aktif)</div>
+                        </div>
+                        <div class="edu-box">
+                            <div class="school">MTsN Barito Utara</div>
+                            <div class="level">SMP</div>
+                        </div>
+                        <div class="edu-box">
+                            <div class="school">SDN 2 Melayu</div>
+                            <div class="level">SD</div>
+                        </div>
+                        <div class="edu-box">
+                            <div class="school">TK Teratai</div>
+                            <div class="level">TK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card span-2 reveal">
+                    <div class="card-icon-box">⚡</div>
+                    <div class="card-tag">Fokus & Minat Utama</div>
+                    <div class="card-title">Coding, Otomotif & AI Prompting</div>
+                    <p class="card-desc">Menggabungkan logika pemrograman, pembuatan desain UI/UX web interaktif, eksplorasi dunia kecerdasan buatan, serta hobi di bidang otomotif.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Hobi -->
+        <section id="hobi">
+            <div class="section-header reveal">
+                <h2 class="section-title">🎨 Hobi & Antusiasme</h2>
+            </div>
+
+            <div class="glass-grid">
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">💻</div>
+                    <div class="card-title">Coding & Web Dev</div>
+                    <p class="card-desc">Eksplorasi logika antarmuka web, pembuatan alur interaktif, serta implementasi desain sistem modern dari nol.</p>
+                </div>
+
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">🎧</div>
+                    <div class="card-title">Mendengarkan Musik</div>
+                    <p class="card-desc">Teman setia dalam menjaga ritme kerja dan fokus saat coding session maupun momen bersantai.</p>
+                </div>
+
+                <div class="glass-card span-2 reveal">
+                    <div class="card-icon-box">📚</div>
+                    <div class="card-title">Membaca & Storytelling</div>
+                    <p class="card-desc">Menyukai literatur pengetahuan umum serta menggemari dunia dongeng untuk merawat daya imajinasi dan sudut pandang kreatif.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Kontak -->
+        <section id="kontak">
+            <div class="section-header reveal">
+                <h2 class="section-title">📬 Contact Me</h2>
+            </div>
+
+            <div class="glass-grid">
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">💬</div>
+                    <div class="card-tag">WhatsApp</div>
+                    <div class="card-title">082149570324</div>
+                    <a href="https://wa.me/6282149570324" target="_blank" class="card-link">Kirim Pesan WA ➔</a>
+                </div>
+
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">✉️</div>
+                    <div class="card-tag">Email</div>
+                    <div class="card-title" style="font-size: 1.05rem;">Thoviola1@gmail.com</div>
+                    <a href="mailto:Thoviola1@gmail.com" class="card-link">Kirim Email ➔</a>
+                </div>
+
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">📸</div>
+                    <div class="card-tag">Instagram</div>
+                    <div class="card-title">@toh_moon</div>
+                    <a href="https://www.instagram.com/toh_moon?igsi=MWpkbzgwbGJxcHp1" target="_blank" class="card-link">Buka Profil ➔</a>
+                </div>
+
+                <div class="glass-card reveal">
+                    <div class="card-icon-box">🎵</div>
+                    <div class="card-tag">TikTok</div>
+                    <div class="card-title">@tyn_331</div>
+                    <a href="https://www.tiktok.com/@tyn_331" target="_blank" class="card-link">Buka Profil ➔</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="reveal">
+            <p>Didesain secara elegan oleh <strong>Muhammad Thoha</strong></p>
+            <p style="margin-top: 4px;">© 2026 Muhammad Thoha. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script Scroll Fade-Up -->
+    <script>
+        function revealOnScroll() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 80;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        revealOnScroll();
+    </script>
+</body>
+</html>
